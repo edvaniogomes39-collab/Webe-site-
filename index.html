@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Site</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+  body{background:#0f172a;color:#e2e8f0;line-height:1.6}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#1e293b;position:sticky;top:0}
+  header h1{font-size:1.2rem;color:#38bdf8}
+  nav a{color:#e2e8f0;text-decoration:none;margin-left:14px;font-size:.95rem}
+  .hero{text-align:center;padding:80px 20px}
+  .hero h2{font-size:2rem;margin-bottom:12px}
+  .hero p{color:#94a3b8;margin-bottom:24px}
+  button{background:#38bdf8;color:#0f172a;border:0;padding:12px 24px;border-radius:8px;font-weight:700;font-size:1rem}
+  section{padding:40px 20px;max-width:900px;margin:auto}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+  .card{background:#1e293b;padding:20px;border-radius:12px}
+  .card h3{color:#38bdf8;margin-bottom:8px}
+  form{display:grid;gap:12px;margin-top:16px}
+  input,textarea{padding:12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:1rem}
+  footer{text-align:center;padding:24px;color:#64748b}
+  #msg{color:#4ade80;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>MeuSite</h1>
+  <nav><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<div class="hero">
+  <h2>Bem-vindo ao meu site</h2>
+  <p>Criado diretamente do telemóvel.</p>
+  <button id="btn">Clique aqui</button>
+  <p id="saudacao"></p>
+</div>
+
+<section id="sobre">
+  <h2>Sobre</h2>
+  <p>Sou estudante em Luanda e estou a aprender a programar. Este é o meu primeiro projeto web.</p>
+</section>
+
+<section id="servicos">
+  <h2>Serviços</h2>
+  <div class="cards">
+    <div class="card"><h3>Design</h3><p>Páginas modernas e responsivas.</p></div>
+    <div class="card"><h3>Programação</h3><p>HTML, CSS e JavaScript.</p></div>
+    <div class="card"><h3>Suporte</h3><p>Ajuda e acompanhamento.</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <form id="form">
+    <input id="nome" placeholder="Seu nome" required>
+    <input id="email" type="email" placeholder="Seu email" required>
+    <textarea id="texto" rows="4" placeholder="Mensagem" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <p id="msg"></p>
+</section>
+
+<footer>© <span id="ano"></span> MeuSite. Todos os direitos reservados.</footer>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  document.getElementById('btn').onclick = () => {
+    const h = new Date().getHours();
+    const s = h < 12 ? 'Bom dia' : h < 19 ? 'Boa tarde' : 'Boa noite';
+    document.getElementById('saudacao').textContent = s + '! 👋';
+  };
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value;
+    document.getElementById('msg').textContent = 'Obrigado, ' + nome + '! Mensagem enviada.';
+    e.target.reset();
+  };
+</script>
+</body>
+</html>
